@@ -24,8 +24,8 @@ Include the source revision, Android version, GPU and driver version, resolution
 
 Keep personal details, raw device dumps, serial numbers, profile names, paths, credentials and signing files private. Share small sanitized summaries. Use synthetic fixtures for tests. Never attach the game, an APK, extracted files, audio, translated game functions or compiled symbols.
 
-## Before making a repository public
+## Before publishing a release
 
 - Audit the complete Git history, tags, release attachments and any build artifacts. The index checker only inspects the currently staged snapshot.
-- Review [third-party notices](THIRD_PARTY.md), attribution and source rights. Choose a license for project-owned code separately.
+- Include the [MIT license](LICENSE) with project-owned code. Review [third-party notices](THIRD_PARTY.md), attribution and source rights.
 - Build from a clean checkout and verify the documented command. Keep all APKs and game-derived outputs local.

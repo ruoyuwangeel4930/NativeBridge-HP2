@@ -1,6 +1,6 @@
 # Third-party components
 
-The build downloads the following upstream components separately. The source checkout contains integration code, tests and patch logic. Each component retains its own license and notices.
+The [MIT license](LICENSE) covers the project's own source code and documentation. The build downloads the following upstream components separately. Each component retains its own license and notices.
 
 | Component | Role | Pinned reference |
 | --- | --- | --- |

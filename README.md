@@ -69,4 +69,10 @@ Start with `bash scripts/check.sh` to run synthetic tests without game files, th
 | Data validation and extraction | [mobile/data](mobile/data/README.md) |
 | Upstream projects and release checks | [Third-party components](THIRD_PARTY.md) and [contributing](CONTRIBUTING.md) |
 
-This is an unofficial experimental port. It is independent of EA. The project name identifies the compatible game. The repository does not grant rights to that game or its assets.
+## License
+
+The project's own source code and documentation, including the v0.7.8 source snapshot, are available under the [MIT License](LICENSE). Keep the copyright and license notice with copies or substantial portions of this software.
+
+[Third-party components](THIRD_PARTY.md) retain their own licenses. The MIT license does not cover the original game, its executable, music, artwork or other game assets. A locally built APK contains game files. Keep it private.
+
+This is an unofficial experimental port, independent of EA.
