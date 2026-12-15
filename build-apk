@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+if ! command -v python3.11 >/dev/null; then
+    echo 'Python 3.11 is required. See the prerequisites in README.md.' >&2
+    exit 1
+fi
+exec python3.11 -I -B "$(dirname "$0")/scripts/build_apk.py" "$@"

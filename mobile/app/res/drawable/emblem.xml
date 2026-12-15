@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original NB monogram for source builds. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:rotation="-7">
+        <path android:fillColor="#F4F9FD"
+            android:pathData="M13,77 L13,31 L24,31 L40,56 L40,31 L51,31 L51,77 L40,77 L24,52 L24,77 Z" />
+        <path android:fillColor="#66F2B2" android:fillType="evenOdd"
+            android:pathData="M57,31 L80,31 Q94,31 94,43 Q94,50 88,53 Q96,56 96,64 Q96,77 81,77 L57,77 Z M68,40 L68,49 L79,49 Q83,49 83,44.5 Q83,40 79,40 Z M68,58 L68,68 L80,68 Q85,68 85,63 Q85,58 80,58 Z" />
+    </group>
+</vector>
