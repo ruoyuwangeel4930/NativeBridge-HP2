@@ -1,64 +1,116 @@
-# NativeBridge HP2
+<h1 align="center">NativeBridge HP2</h1>
 
-Build a signed **Android ARM64 APK** from a compatible local installation of *Need for Speed: Hot Pursuit 2* (PC, 2002). The build translates the x86 game code locally and runs it with a native Android runtime, SDL3 and DXVK.
+<p align="center"><strong>Need for Speed: Hot Pursuit 2 on Android</strong><br>
+Race with a gamepad or touch controls, in widescreen or classic 4:3.</p>
 
-**Source only. This repository provides no EXE, game files, music, translated game code or APK.** The build downloads open-source dependencies. It never downloads the game. Use only files you are authorized to use and keep your resulting APK private.
+<p align="center">
+  <a href="#watch-the-demo">Watch the demo</a> ·
+  <a href="#what-you-need">What you need</a> ·
+  <a href="#build-an-apk">Get started</a> ·
+  <a href="#install-and-play">Controls</a>
+</p>
+
+NativeBridge HP2 turns your copy of the 2002 PC game into an Android installer (APK). You make it on a Mac, then play offline on your phone.
+
+**Bring your own PC game files.** This unofficial project provides the tools. There is no game, EXE or ready-made APK to download here.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="https://github.com/user-attachments/assets/6608aa40-7f59-4062-98b0-0a893ffcd79d" alt="The Championship event tree with completed and upcoming races"><br><strong>Choose a championship</strong></td>
+    <td width="50%" align="center"><img src="https://github.com/user-attachments/assets/cf83233d-cb1b-45b7-a3d8-25a5e4187044" alt="A red HSV Coupé GTS with Manual selected for the transmission"><br><strong>Pick a car and transmission</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://github.com/user-attachments/assets/690f5f11-7325-488f-bea5-010757152b4b" alt="The game's graphics menu with 2394 × 1083 selected"><br><strong>Fit the game to your screen</strong></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/aef360ff-e760-4c20-95ff-7e3fc70b69e9" alt="Race view with touch buttons for steering, shifting, braking and acceleration"><br><strong>Drive with touch controls</strong></td>
+  </tr>
+</table>
+
+## Watch the demo
+
+Watch a race on a REDMAGIC phone with a gamepad. The screenshots above were captured directly on the phone.
+
+https://github.com/user-attachments/assets/9c31deab-af76-41cd-b904-3d2a36cb7398
+
+**0:00** Menus and settings &nbsp; · &nbsp; **1:06** Car selection &nbsp; · &nbsp; **1:12** Race countdown &nbsp; · &nbsp; **2:10** Full length
+
+## What you need
+
+| | Check before you start |
+| --- | --- |
+| **Game** | A [compatible PC installation](#check-your-game-version-first) with the original data folders and soundtrack. Only one version of `NFSHP2.exe` works. |
+| **Computer** | A Mac with Apple silicon (M-series) and several GB of free space. The setup guide walks you through the tools. |
+| **Phone** | A 64-bit ARM Android device running Android 9 or later. Its graphics driver must support Vulkan 1.3 and [these features](oss/dx/README.md). |
+| **Controller** | Optional. Plug one in or pair it and the touch buttons hide automatically. |
+
+The game targets 60 Hz. Busy scenes can slow down. Multiplayer and cinematic videos are disabled. [See known limitations](docs/BUILD.md#known-limitations).
 
 ## Build an APK
 
-On an Apple silicon Mac with the [prerequisites](#prerequisites) installed, run this from the repository root.
+### Set up your Mac
 
-```bash
-./build-apk "/path/to/NFSHP2" -o "$HOME/Desktop/HP2.apk"
-```
-
-The first run checks your files, fetches pinned dependencies, creates a local signing key, compiles the game and verifies the signed APK. It prints the output path and SHA-256 on success. It leaves the PC installation untouched and does not install anything on your phone.
+Follow the [one-time setup guide](docs/BUILD.md#1-set-up-the-mac) to install the tools and open the project in Terminal. Keep that Terminal window open for the next two steps.
 
 ### Check your game version first
 
-**Only one revision of `NFSHP2.exe` is supported.** The filename, region and box edition alone cannot identify it. Other retail executables can have different code layouts. The supported image is a third-party modified build whose provenance has not been independently verified. The hash identifies the revision and does not establish trust.
-
-| File | Required SHA-256 |
-| --- | --- |
-| `NFSHP2.exe` | `2cc7ccc3d68e375a40c02439a062ceb54b614926d3f1dfbc86d6fd6770c9cc47` |
-
-Use Python 3.11 to check the **whole installation** before setting up the Android toolchain. This command is offline and writes no files.
+Copy this block into Terminal. A window will open. Choose the **whole game folder** containing `NFSHP2.exe`, `Cars` and `tracks`.
 
 ```bash
-./build-apk "/path/to/NFSHP2" --check
+game_dir="$(osascript -e 'POSIX path of (choose folder with prompt "Choose your Hot Pursuit 2 PC game folder")')" &&
+  ./build-apk "$game_dir" --check
 ```
 
-A matching install reports `Compatible local input: 1198 files, 549810361 bytes.` You need the original data folders, language files and soundtrack as well as the supported executable. See [input layout and common errors](docs/BUILD.md#game-directory) if the check fails.
+If you see **Compatible local input**, you can build. If the check fails, compare your folder with the [expected files](docs/BUILD.md#game-directory). This check runs offline and leaves your files unchanged.
 
-### Prerequisites
+<details>
+<summary>Which version of NFSHP2.exe works?</summary>
 
-| Where | Requirements |
-| --- | --- |
-| Build machine | Apple silicon macOS, Xcode Command Line Tools, native Python 3.11, JDK 17, CMake, Ninja, pkg-config and curl |
-| Android SDK | Platform 35, Build Tools 35.0.0 and NDK 27.1.12297006 |
-| Phone | ARM64, Android 9 (API 28) or newer, Vulkan 1.3 with the [features DXVK requires](oss/dx/README.md) |
+The supported executable is a third-party modification of unverified origin. Only use files you trust and have permission to use. The checker compares the file's SHA-256 fingerprint with this value.
 
-**[Follow the setup guide](docs/BUILD.md)** for install commands, offline builds, signing, updates and troubleshooting. The first compilation takes longer than subsequent builds. Keep the repository path free of spaces. Quoted game and output paths can contain spaces.
+```text
+2cc7ccc3d68e375a40c02439a062ceb54b614926d3f1dfbc86d6fd6770c9cc47
+```
+
+A matching fingerprint identifies the version. It cannot establish that a file is trustworthy. The project neither supplies nor downloads the executable.
+
+</details>
+
+### Create your installer
+
+In the same Terminal window, run
+
+```bash
+./build-apk "$game_dir" -o "$HOME/Desktop/HP2.apk"
+```
+
+The first build downloads the open-source tools it needs. When it finishes, look for **HP2.apk** on your Desktop. Keep the APK private because it contains your game files.
+
+[Build with a folder path instead](docs/BUILD.md#2-build) · [Troubleshooting](docs/BUILD.md#troubleshooting)
 
 ## Install and play
 
-Transfer the APK to your phone, or use ADB with the intended device selected.
+1. Copy **HP2.apk** to your phone. Open it in the Files app and tap **Install**.
+2. Turn the phone sideways and open **NFS HP2**. The first launch takes longer while the game unpacks.
+3. Choose **Quick Race** for a first drive or **Championship** to start a career.
 
-```bash
-adb install -r "$HOME/Desktop/HP2.apk"
-```
+| To do this | Use |
+| --- | --- |
+| Navigate menus | D-pad or left stick, **A** to confirm, **B** to go back |
+| Steer, accelerate and brake | Left stick, **RT** for gas, **LT** for braking or reverse |
+| Use the handbrake or change camera | **X** for handbrake, **Y** for camera |
+| Shift manually | Choose **Manual** on Car Select and confirm with **A**. Use **RB** to shift up and **LB** to shift down. |
+| Change the screen shape | **Options → Customize Graphics → Screen Resolution**. Select a mode that fits your phone, or choose **800 × 600** for classic 4:3 with side bars. |
+| Toggle touch controls or the frame counter | Tap the upper-left corner for touch controls or the upper-right corner for the yellow frame counter. |
 
-**Keep your signing directory** at `~/.config/nativebridge-hp2/signing` backed up privately. Android requires the same key to update an existing install. If another signature is already installed, stop and check your backup. Uninstalling can erase your saves.
+> [!TIP]
+> **Keep your saves when updating.** Back up `~/.config/nativebridge-hp2/signing` privately on your Mac. Use the same signing key to install updates over the existing app. Uninstalling can erase your saves.
 
-- **Drive** with the left stick, RT for throttle, LT for brake, X for handbrake and Y for camera. A connected controller hides the touch buttons.
-- **Adjust the display** under Options → Customize Graphics → Screen Resolution. Native, widescreen and 4:3 modes preserve aspect ratio.
-- **Show frame timing** by tapping the upper-right corner. Version 0.7.8 targets 60 Hz. Some busy scenes still miss refreshes.
-
-[Controls and graphics](mobile/README.md) · [Performance measurements](mobile/PERFORMANCE-v078.md) · [Known limitations](docs/BUILD.md#known-limitations)
+[Controls and graphics](mobile/README.md) · [Installing updates](docs/BUILD.md#3-install-and-keep-saves) · [Performance measurements](mobile/PERFORMANCE-v078.md)
 
 ## For developers
 
-Start with `bash scripts/check.sh` to run synthetic tests without game files, the Android SDK or a phone. The checks need Python 3.11 and Clang.
+The build translates the PC game code from x86 to ARM64 on your Mac. The Android app uses SDL3 for input and DXVK for graphics.
+
+Use `bash scripts/check.sh` to run the offline tests without game files, the Android SDK or a phone. The checks need Python 3.11 and Clang.
 
 | Area | Start here |
 | --- | --- |
@@ -73,6 +125,6 @@ Start with `bash scripts/check.sh` to run synthetic tests without game files, th
 
 The project's own source code and documentation, including the v0.7.8 source snapshot, are available under the [MIT License](LICENSE). Keep the copyright and license notice with copies or substantial portions of this software.
 
-[Third-party components](THIRD_PARTY.md) retain their own licenses. The MIT license does not cover the original game, its executable, music, artwork or other game assets. A locally built APK contains game files. Keep it private.
+[Third-party components](THIRD_PARTY.md) retain their own licenses. The game, its executable, music and artwork remain the property of their respective owners. The MIT license excludes game content, including what appears in the screenshots and video.
 
 This is an unofficial experimental port, independent of EA.

@@ -4,14 +4,13 @@
 
 ## 1. Set up the Mac
 
-The tested host is **Apple silicon macOS**. The pinned Capstone wheel and host shader tools target this platform. Use a native arm64 terminal. Choose a short checkout path without spaces.
+Use an **Apple silicon Mac**. Check **Apple menu → About This Mac** for an Apple M-series chip. Allow several GB of free space for tools, temporary files and the finished app.
 
-```bash
-git clone https://github.com/ruoyuwangeel4930/NativeBridge-HP2.git
-cd NativeBridge-HP2
-```
+### Get the tools
 
-If needed, install Apple's command line tools with `xcode-select --install`. With Homebrew, the remaining host tools can be installed together.
+1. Press **Command + Space**, type **Terminal** and press Return. Run `xcode-select --install` and finish the installation if prompted. If the tools are already installed, continue.
+2. Install [Homebrew](https://brew.sh/) if needed. Follow its **Next steps** to make the `brew` command available.
+3. Copy the following lines into Terminal. They install Python, Java and the build tools, then tell the project where to find Java and Android Studio's default developer tools.
 
 ```bash
 brew install python@3.11 openjdk@17 cmake ninja pkg-config
@@ -19,14 +18,44 @@ export JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 ```
 
-In Android Studio's SDK Manager, install Android SDK Platform 35, Build Tools 35.0.0 and NDK (Side by side) 27.1.12297006. Select **Show Package Details** to find individual versions. If you already use Android command line tools, the equivalent command is
+### Get the Android tools
+
+Open [Android Studio](https://developer.android.com/studio) and find [SDK Manager](https://developer.android.com/studio/intro/update) under **More Actions** on the welcome screen or **Tools** inside a project. Check **Show Package Details** to see [individual versions](https://developer.android.com/studio/projects/install-ndk).
+
+| Tab | Select |
+| --- | --- |
+| SDK Platforms | [Android 15, SDK Platform 35](https://developer.android.com/about/versions/15/setup-sdk) |
+| SDK Tools | Android SDK Build-Tools 35.0.0 and NDK (Side by side) 27.1.12297006 |
+
+Click **Apply** and wait for installation to finish. If **Android SDK Location** differs from the default above, set `ANDROID_HOME` to that location.
+
+<details>
+<summary>Alternative for existing Android command line tools</summary>
+
+If you already use Android command line tools, the equivalent command is
 
 ```bash
 "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
   "platforms;android-35" "build-tools;35.0.0" "ndk;27.1.12297006" "platform-tools"
 ```
 
-Platform Tools provides `adb` for optional installation and diagnostics. The build does not need a connected phone. Allow several GB of free space for temporary files, compiler output and the APK.
+Platform Tools provides `adb` for optional installation and diagnostics.
+
+</details>
+
+### Get the project
+
+Use the same Terminal window. These commands download the project to your home folder and enter the new directory.
+
+```bash
+cd "$HOME"
+git clone https://github.com/ruoyuwangeel4930/NativeBridge-HP2.git
+cd NativeBridge-HP2
+```
+
+If you already downloaded the project, open its folder in Terminal instead. Keep the project path free of spaces and separate from your game folder. Your phone can stay disconnected until installation.
+
+**[Return to the game folder picker](../README.md#check-your-game-version-first)** or use the manual commands below.
 
 ## Game directory
 
