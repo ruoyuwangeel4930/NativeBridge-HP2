@@ -10,7 +10,7 @@ Race with a gamepad or touch controls, in widescreen or classic 4:3.</p>
   <a href="#install-and-play">Controls</a>
 </p>
 
-NativeBridge HP2 turns your copy of the 2002 PC game into an Android installer (APK). You make it on a Mac, then play offline on your phone.
+NativeBridge HP2 is a **native Android port** of the 2002 PC game. Your Mac recompiles your copy for the phone’s ARM64 processor and builds an Android installer (APK). Once installed, you can race offline without a PC emulator.
 
 **Bring your own PC game files.** This unofficial project provides the tools. There is no game, EXE or ready-made APK to download here.
 
