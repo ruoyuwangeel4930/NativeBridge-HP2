@@ -21,17 +21,29 @@ NativeBridge HP2 turns your copy of the 2002 PC game into an Android installer (
   </tr>
   <tr>
     <td align="center"><img src="https://github.com/user-attachments/assets/690f5f11-7325-488f-bea5-010757152b4b" alt="The game's graphics menu with 2394 × 1083 selected"><br><strong>Fit the game to your screen</strong></td>
-    <td align="center"><img src="https://github.com/user-attachments/assets/aef360ff-e760-4c20-95ff-7e3fc70b69e9" alt="Race view with touch buttons for steering, shifting, braking and acceleration"><br><strong>Drive with touch controls</strong></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/61082e19-8caa-44ca-b99d-d4a396d8d77e" alt="A yellow Lotus races along the coast in full screen with on-screen steering, shift, brake and gas buttons"><br><strong>Drive with touch controls</strong></td>
   </tr>
 </table>
 
 ## Watch the demo
 
-Watch a race on a REDMAGIC phone with a gamepad. The screenshots above were captured directly on the phone.
+Jump to **1:12** for the race countdown or watch the full **2:10** demo.
 
 https://github.com/user-attachments/assets/9c31deab-af76-41cd-b904-3d2a36cb7398
 
-**0:00** Menus and settings &nbsp; · &nbsp; **1:06** Car selection &nbsp; · &nbsp; **1:12** Race countdown &nbsp; · &nbsp; **2:10** Full length
+**0:00** Menus and settings &nbsp; · &nbsp; **1:06** Car selection &nbsp; · &nbsp; **1:12** Race countdown
+
+### Test setup
+
+The video shows a gamepad race. We captured all four screenshots directly on the phone.
+
+| | What we used |
+| --- | --- |
+| **Phone** | REDMAGIC 10 Pro (NX789J) running Android 16, with a 2688 × 1216 display |
+| **Gamepad** | REDMAGIC Shadow Blade Gamepad 3. Android lists it as `REDMAGIC Blade Gamepad 3`. |
+| **Video demo** | The game runs at the phone’s full **2688 × 1216** resolution without stretching. |
+
+For [three separate performance tests](mobile/PERFORMANCE-v078.md), we used **2394 × 1083** with Car Detail, Special Effects and World Detail at maximum. Version 0.7.8 averaged **59.96 FPS** over nearly eight minutes of driving. The slowest second delivered 52 frames. Results vary by phone and race.
 
 ## What you need
 
@@ -120,6 +132,17 @@ Use `bash scripts/check.sh` to run the offline tests without game files, the And
 | Android UI, input, timing and diagnostics | [mobile/app](mobile/app/) and [mobile/phone](mobile/phone/README.md) |
 | Data validation and extraction | [mobile/data](mobile/data/README.md) |
 | Upstream projects and release checks | [Third-party components](THIRD_PARTY.md) and [contributing](CONTRIBUTING.md) |
+
+## Acknowledgments
+
+Thanks to everyone who builds and maintains these open-source projects.
+
+- **[PCRecomp](https://github.com/sp00nznet/pcrecomp)** provides the foundation for static recompilation and implements many of the Windows functions the game calls.
+- **[DXVK](https://github.com/doitsujin/dxvk)** translates the game's Direct3D 8 graphics calls to Vulkan.
+- **[SDL3](https://github.com/libsdl-org/SDL)** handles the game window, audio and controller input on Android.
+- **[pefile](https://pypi.org/project/pefile/)** reads the PC executable, and **[Capstone](https://pypi.org/project/capstone/)** decodes its x86 instructions.
+
+See [dependencies and versions](THIRD_PARTY.md) and [our changes to DXVK for Android](oss/dx/README.md#local-changes).
 
 ## License
 
